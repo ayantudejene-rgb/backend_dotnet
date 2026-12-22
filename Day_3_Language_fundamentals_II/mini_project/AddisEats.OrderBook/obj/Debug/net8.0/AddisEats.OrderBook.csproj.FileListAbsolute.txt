@@ -1,0 +1,17 @@
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.exe
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.deps.json
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.runtimeconfig.json
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.runtimeconfig.dev.json
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.dll
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\bin\Debug\net8.0\AddisEats.OrderBook.pdb
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.AssemblyInfoInputs.cache
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.AssemblyInfo.cs
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.csproj.CoreCompileInputs.cache
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.sourcelink.json
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.dll
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\refint\AddisEats.OrderBook.dll
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.pdb
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEats.OrderBook.genruntimeconfig.cache
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\ref\AddisEats.OrderBook.dll
+C:\Users\USER\Desktop\C#\Day_3_Language_fundamentals_II\mini_project\AddisEats.OrderBook\obj\Debug\net8.0\AddisEat.6E46ECC7.Up2Date
