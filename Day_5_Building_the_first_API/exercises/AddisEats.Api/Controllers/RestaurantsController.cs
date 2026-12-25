@@ -9,8 +9,13 @@ namespace AddisEats.Api.Controllers;
 public class RestaurantsController : ControllerBase
 {
     private readonly IRestaurantService _service;
+    private readonly IMenuService _menu;
 
-    public RestaurantsController(IRestaurantService service) => _service = service;
+    public RestaurantsController(IRestaurantService service, IMenuService menu)
+    {
+        _service = service;
+        _menu = menu;
+    }
 
     [HttpGet]
     public IActionResult GetAll([FromQuery] string? area,
@@ -31,5 +36,16 @@ public class RestaurantsController : ControllerBase
         var found = _service.GetById(id);
         if (found is null) return NotFound();
         return Ok(found.ToDto());
+    }
+
+    [HttpGet("{id}/menu")]
+    public IActionResult GetMenu(int id, [FromQuery] string? category)
+    {
+        if (_service.GetById(id) is null) return NotFound();
+
+        var items = _menu.ForRestaurant(id, category)
+            .Select(m => m.ToDto()).ToList();
+
+        return Ok(items);
     }
 }

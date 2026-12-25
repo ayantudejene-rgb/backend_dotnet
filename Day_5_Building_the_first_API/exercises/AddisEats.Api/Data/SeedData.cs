@@ -22,4 +22,36 @@ public static class SeedData
         new Restaurant { Id = 11, Name = "Bait Al Mandi",            Area = "Megenagna", DeliveryFeeEtb = 70m, OwnerPhone = "0911111121", CommissionRate = 0.14m },
         new Restaurant { Id = 12, Name = "Romina Restaurant",        Area = "Megenagna", DeliveryFeeEtb = 65m, OwnerPhone = "0911111122", CommissionRate = 0.13m }
     };
+    public static List<MenuItem> MenuItems()
+    {
+        var items = new List<MenuItem>();
+        var templates = new (string Name, string Category, decimal BasePrice)[]
+        {
+            ("Doro Wat", "Main", 320m),
+            ("Tibs", "Main", 420m),
+            ("Shiro", "Main", 180m),
+            ("Kitfo", "Main", 480m),
+            ("Injera", "Side", 30m),
+            ("Buna", "Beverage", 25m)
+        };
+
+        int id = 1;
+        for (int restaurantId = 1; restaurantId <= 12; restaurantId++)
+        {
+            foreach (var t in templates)
+            {
+                items.Add(new MenuItem
+                {
+                    Id = id++,
+                    RestaurantId = restaurantId,
+                    Name = t.Name,
+                    Category = t.Category,
+                    PriceEtb = t.BasePrice + (restaurantId % 5) * 10m
+                });
+            }
+        }
+
+        return items;
+    }
 }
+
