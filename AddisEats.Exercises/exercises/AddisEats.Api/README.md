@@ -87,3 +87,15 @@ The only non-CRUD action in this API is authentication (`POST /api/v1/auth/login
 | AMOUNT_INVALID          | 422    | The amount must be greater than zero ETB. 
 | RATE_LIMITED            | 429    | Too many requests. Please slow down. 
 | INTERNAL_ERROR          | 500    | An unexpected server error occurred. 
+
+
+
+
+
+## Exercise 5 — Status Codes and Justifications
+
+| Scenario | Status | Justification |
+| A search returning no rows | **200 OK** | The request succeeded; an empty collection is a valid result, not a missing resource. |
+| Cancelling an order already delivered | **409 Conflict** | The request conflicts with the order's current state (`Delivered`). |
+| A request with a negative ETB total | **422 Unprocessable Entity** | The JSON is well-formed but semantically invalid because the amount must be positive. |
+| A valid token belonging to a courier attempting to edit a menu | **403 Forbidden** | The caller is authenticated and known, but their role does not permit the action. |
