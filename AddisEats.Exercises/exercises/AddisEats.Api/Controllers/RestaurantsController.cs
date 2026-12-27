@@ -31,11 +31,11 @@ public class RestaurantsController : ControllerBase
     }
 
     [HttpGet("{id:int}")]
-    public IActionResult GetOne(int id)
+    public ActionResult<RestaurantDto> GetOne(int id)
     {
         var found = _service.GetById(id);
         if (found is null) return NotFound();
-        return Ok(found.ToDto());
+        return found.ToDto();
     }
 
     [HttpGet("{id:int}/menu")]
@@ -48,4 +48,7 @@ public class RestaurantsController : ControllerBase
 
         return Ok(items);
     }
+
+    [HttpGet("by-slug/{slug}")]
+    public IActionResult GetBySlug(string slug) => Ok(slug);
 }
