@@ -68,3 +68,22 @@ The only non-CRUD action in this API is authentication (`POST /api/v1/auth/login
 `POST /api/v1/auth/login`
 
 **Reason:** Authentication is an action that produces a bearer token rather than a durable CRUD resource, so a scoped named-verb route is the honest, conventional choice.
+
+
+
+
+
+## Error Catalogue
+
+| Code                    | Status | Message 
+| VALIDATION_FAILED       | 400    | One or more fields are missing or malformed.
+| UNAUTHORIZED            | 401    | Authentication credentials are missing or invalid. 
+| PAYMENT_DECLINED        | 402    | The payment provider declined the charge.|
+| FORBIDDEN               | 403    | You do not have permission to perform this action. 
+| RESTAURANT_NOT_FOUND    | 404    | The requested restaurant does not exist. 
+| ORDER_NOT_FOUND         | 404    | The requested order does not exist. 
+| RESTAURANT_CLOSED       | 409    | The restaurant is not accepting orders right now. 
+| ORDER_ALREADY_DELIVERED | 409    | A delivered order cannot be changed or cancelled. 
+| AMOUNT_INVALID          | 422    | The amount must be greater than zero ETB. 
+| RATE_LIMITED            | 429    | Too many requests. Please slow down. 
+| INTERNAL_ERROR          | 500    | An unexpected server error occurred. 
