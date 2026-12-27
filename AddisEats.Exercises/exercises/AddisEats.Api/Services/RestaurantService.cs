@@ -5,20 +5,26 @@ namespace AddisEats.Api.Services;
 
 public class RestaurantService : IRestaurantService
 {
-    public IReadOnlyList<Restaurant> Search(string? area, int page, int limit)
+    public IReadOnlyList<Restaurant> Search(RestaurantQuery q)
     {
         return InMemoryStore.Restaurants
             .Where(r => r.IsActive)
-            .Where(r => area == null || r.Area == area)
+            .Where(r => q.Area == null || r.Area == q.Area)
+            .Where(r => q.MaxFeeEtb == null || r.DeliveryFeeEtb <= q.MaxFeeEtb)
             .OrderBy(r => r.Name)
-            .Skip((page - 1) * limit)
-            .Take(limit)
+            .Skip((q.Page - 1) * q.Limit)
+            .Take(q.Limit)
             .ToList();
     }
 
     public Restaurant? GetById(int id) =>
         InMemoryStore.Restaurants.FirstOrDefault(r => r.Id == id);
 
-    public int CountAll(string? area) =>
-        InMemoryStore.Restaurants.Count(r => r.IsActive && (area == null || r.Area == area));
+    public int CountAll(RestaurantQuery q)
+    {
+        return InMemoryStore.Restaurants
+            .Count(r => r.IsActive
+                && (q.Area == null || r.Area == q.Area)
+                && (q.MaxFeeEtb == null || r.DeliveryFeeEtb <= q.MaxFeeEtb));
+    }
 }
