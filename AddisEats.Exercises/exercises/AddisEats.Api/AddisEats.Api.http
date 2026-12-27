@@ -1,13 +1,4 @@
-@AddisEats.Api_HostAddress = http://localhost:5123
-
-GET {{AddisEats.Api_HostAddress}}/openapi/v1.json
-Accept: application/json
-
-###
-
-GET {{AddisEats.Api_HostAddress}}/weatherforecast/
-Accept: application/json
-
+@host = http://localhost:5278
 
 ### all restaurants
 GET {{host}}/api/v1/restaurants
@@ -15,8 +6,38 @@ GET {{host}}/api/v1/restaurants
 ### filtered and paged
 GET {{host}}/api/v1/restaurants?area=Bole&page=1&limit=5
 
+### multiple areas and max fee
+GET {{host}}/api/v1/restaurants?areas=Bole&areas=Piassa&maxFeeEtb=55
+
+### constraint failure (404)
+GET {{host}}/api/v1/restaurants/abc
+
+### restaurant 404
+GET {{host}}/api/v1/restaurants/9999
+
 ### restaurant menu
 GET {{host}}/api/v1/restaurants/1/menu
 
-### the 404 case
-GET {{host}}/api/v1/restaurants/9999
+### restaurant by slug
+GET {{host}}/api/v1/restaurants/by-slug/yod-abyssinia
+
+### create order
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "qty": 2
+}
+
+### get order
+GET {{host}}/api/v1/orders/1
+
+### update order status
+PATCH {{host}}/api/v1/orders/1/status
+Content-Type: application/json
+
+{
+  "status": "Preparing"
+}
