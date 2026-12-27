@@ -47,3 +47,24 @@ After (`ActionResult<RestaurantDto>` — response schema shown):
 | `/api/v1/orders/{id:int}`                 | `{id:int}` | Identifier | Correct — in path |
 | `/api/v1/orders/{id:int}/status`          | `status` | Sub-resource state | Correct — level 2 |
 
+
+## Day 7 Exercise 3 — Named Verbs in Paths
+
+The only non-CRUD action in this API is authentication (`POST /api/v1/auth/login`).
+
+### Three rewrites
+
+1. **State as a sub-resource (PATCH/POST):**
+   `POST /api/v1/sessions`
+
+2. **Event as a resource:**
+   `POST /api/v1/auth/token-requests`
+
+3. **Scoped named verb (last resort):**
+   `POST /api/v1/auth/login`
+
+### Chosen
+
+`POST /api/v1/auth/login`
+
+**Reason:** Authentication is an action that produces a bearer token rather than a durable CRUD resource, so a scoped named-verb route is the honest, conventional choice.
