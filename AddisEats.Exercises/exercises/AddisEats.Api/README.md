@@ -99,3 +99,38 @@ The only non-CRUD action in this API is authentication (`POST /api/v1/auth/login
 | Cancelling an order already delivered | **409 Conflict** | The request conflicts with the order's current state (`Delivered`). |
 | A request with a negative ETB total | **422 Unprocessable Entity** | The JSON is well-formed but semantically invalid because the amount must be positive. |
 | A valid token belonging to a courier attempting to edit a menu | **403 Forbidden** | The caller is authenticated and known, but their role does not permit the action. |
+
+
+
+## Exercise 6 
+
+| # | Bad route | Broken rule(s) | Rewritten route |
+| 1 | `GET /getRestaurants` | Verb in path | `GET /api/v1/restaurants` |
+| 2 | `GET /restaurant` | Singular collection | `GET /api/v1/restaurants` |
+| 3 | `GET /getRestaurantById?id=14` | Verb in path; identifier in query | `GET /api/v1/restaurants/14` |
+| 4 | `POST /createOrder` | Verb in path | `POST /api/v1/orders` |
+| 5 | `POST /updateOrderStatus` | Verb in path; action instead of sub-resource | `PATCH /api/v1/orders/91/status` |
+| 6 | `GET /listBoleRestaurants` | Verb in path; filter baked into path | `GET /api/v1/restaurants?area=Bole` |
+| 7 | `GET /Menu_Items` | Uppercase/underscore; not lowercase-hyphenated | `GET /api/v1/menu-items` |
+| 8 | `GET /orders/91.json` | File extension in path | `GET /api/v1/orders/91` |
+| 9 | `DELETE /deleteOrder/91` | Verb in path | `DELETE /api/v1/orders/91` |
+| 10 | `GET /restaurants/14/menu/7/reviews/3` | Nesting deeper than two levels | `GET /api/v1/reviews/3` |
+| 11 | `POST /cancelOrder?id=91` | Verb in path; action in query | `DELETE /api/v1/orders/91` |
+| 12 | `GET /restaurants/?area=Bole` | Trailing slash | `GET /api/v1/restaurants?area=Bole` |
+
+## Exercise 7
+
+1. **Public mobile API for Addis Eats**
+   **Choice: REST.** Standard HTTP works with every mobile client and proxy, supports HTTP caching for menu/restaurant reads, and is easy to debug with browser tools or Postman.
+
+2. **Internal service-to-service call (orders ↔ payments)**
+   **Choice: gRPC.** Contract-first Protobuf schema, generated clients, binary payload over HTTP/2, and low latency. Acceptable because both services are internal and deployed together.
+
+3. **Dashboard needing six resources on one screen**
+   **Choice: GraphQL.** One request fetches exactly the fields needed across all six resources, avoiding multiple REST round trips and over-fetching.
+
+## Exercise 8 
+
+**Decision:** Ignore unknown query parameters.
+
+ASP.NET Core `[FromQuery]` model binding ignores query keys that do not match properties on `RestaurantQuery` by default. Requests like `?area=Bole&foo=bar` filter by `area` and ignore `foo`.
