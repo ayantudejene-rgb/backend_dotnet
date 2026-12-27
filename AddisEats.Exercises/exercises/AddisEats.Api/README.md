@@ -31,3 +31,19 @@ After (`ActionResult<RestaurantDto>` — response schema shown):
 | POST   | /api/v1/orders                     | Create a new order                       | 201     | 404, 422      |
 | PATCH  | /api/v1/orders/{id:int}/status     | Update an order's status                 | 200     | 404, 409, 422 |
 | DELETE | /api/v1/orders/{id:int}            | Cancel/delete an order                   | 204     | 404, 409      |
+
+
+
+## Exercise 2 — Path Segments: Identifier vs Filter
+
+| Path                                      | Segment       | Type | Rule check |
+| `/api/v1/restaurants`                     | `restaurants` | Collection resource | Correct |
+| `/api/v1/restaurants/{id:int}`            | `{id:int}`    | Identifier | Correct — in path |
+| `/api/v1/restaurants/{id:int}/menu`       | `{id:int}`    | Identifier (parent) | Correct — nesting level 2 |
+| `/api/v1/restaurants/{id:int}/menu`       | `menu`        | Sub-resource | Correct — owned by restaurant |
+| `/api/v1/restaurants/by-slug/{slug}`      | `by-slug`     | Literal selector | Correct — avoids id collision |
+| `/api/v1/restaurants/by-slug/{slug}`      | `{slug}`      | Identifier | Correct — in path |
+| `/api/v1/restaurants?area=Bole&areas=...` | `area`, `areas`, `maxFeeEtb`, `page`, `limit` | Filter / paging | Correct in query string |
+| `/api/v1/orders/{id:int}`                 | `{id:int}` | Identifier | Correct — in path |
+| `/api/v1/orders/{id:int}/status`          | `status` | Sub-resource state | Correct — level 2 |
+
