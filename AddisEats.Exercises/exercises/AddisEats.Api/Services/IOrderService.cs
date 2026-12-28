@@ -5,7 +5,8 @@ namespace AddisEats.Api.Services;
 
 public interface IOrderService
 {
-    Order? GetById(int id);
-    Order Create(CreateOrderRequest req);
-    Order? UpdateStatus(int id, OrderStatus status);
+    Result<Order> GetById(int id);
+    Result<Order> Place(CreateOrderRequest req);
+    Result<Order> UpdateStatus(int id, OrderStatus status);
+    Result<Order> Cancel(int id);
 }

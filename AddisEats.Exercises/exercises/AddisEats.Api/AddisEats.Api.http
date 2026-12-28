@@ -1,43 +1,131 @@
 @host = http://localhost:5278
 
-### all restaurants
+### valid restaurant list
 GET {{host}}/api/v1/restaurants
 
-### filtered and paged
-GET {{host}}/api/v1/restaurants?area=Bole&page=1&limit=5
-
-### multiple areas and max fee
-GET {{host}}/api/v1/restaurants?areas=Bole&areas=Piassa&maxFeeEtb=55
-
-### constraint failure (404)
-GET {{host}}/api/v1/restaurants/abc
-
-### restaurant 404
-GET {{host}}/api/v1/restaurants/9999
-
-### restaurant menu
-GET {{host}}/api/v1/restaurants/1/menu
-
-### restaurant by slug
-GET {{host}}/api/v1/restaurants/by-slug/yod-abyssinia
-
-### create order
+### validation failed: bad phone
 POST {{host}}/api/v1/orders
 Content-Type: application/json
 
 {
   "restaurantId": 1,
   "area": "Bole",
-  "qty": 2
+  "phone": "0811234567",
+  "items": [ { "menuItemId": 1, "qty": 1 } ]
 }
 
-### get order
-GET {{host}}/api/v1/orders/1
+### validation failed: scheduled without time
+POST {{host}}/api/v1/orders
+Content-Type: application/json
 
-### update order status
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "phone": "0911234567",
+  "isScheduled": true,
+  "items": [ { "menuItemId": 1, "qty": 1 } ]
+}
+
+### valid order
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 2 } ]
+}
+
+### attempt to order for 1 ETB: totalEtb is ignored, server computes real total
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 1 } ],
+  "totalEtb": 1
+}
+
+### restaurant not found (404)
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 9999,
+  "area": "Bole",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 1 } ]
+}
+
+### restaurant closed (409) - Id 12 is inactive
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 12,
+  "area": "Megenagna",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 67, "qty": 1 } ]
+}
+
+### menu item invalid (422) - item 999 does not exist
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 999, "qty": 1 } ]
+}
+
+### amount invalid (422) - qty > 50 business rule
+POST {{host}}/api/v1/orders
+Content-Type: application/json
+
+{
+  "restaurantId": 1,
+  "area": "Bole",
+  "phone": "0911234567",
+  "items": [ { "menuItemId": 1, "qty": 60 } ]
+}
+
+### get missing order (404)
+GET {{host}}/api/v1/orders/9999
+
+### update order 1 to delivered
 PATCH {{host}}/api/v1/orders/1/status
 Content-Type: application/json
 
 {
-  "status": "Preparing"
+  "status": "Delivered"
 }
+
+### cancel delivered order (409)
+DELETE {{host}}/api/v1/orders/1
+
+### etb attribute test: rejected (400)
+POST {{host}}/api/v1/restaurants/1/menu
+Content-Type: application/json
+
+{
+  "name": "Special",
+  "category": "Main",
+  "priceEtb": 480.505
+}
+
+### etb attribute test: accepted (201)
+POST {{host}}/api/v1/restaurants/1/menu
+Content-Type: application/json
+
+{
+  "name": "Special",
+  "category": "Main",
+  "priceEtb": 480.50
+}
+
+### deliberate crash -> 500 INTERNAL_ERROR with traceId, no stack trace
+GET {{host}}/api/v1/diagnostics/boom

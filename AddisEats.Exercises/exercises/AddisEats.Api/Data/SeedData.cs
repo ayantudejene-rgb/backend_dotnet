@@ -20,7 +20,7 @@ public static class SeedData
         new Restaurant { Id = 10, Name = "Enkutatash Restaurant",    Area = "Kazanchis", DeliveryFeeEtb = 60m, OwnerPhone = "0911111120", CommissionRate = 0.12m },
 
         new Restaurant { Id = 11, Name = "Bait Al Mandi",            Area = "Megenagna", DeliveryFeeEtb = 70m, OwnerPhone = "0911111121", CommissionRate = 0.14m },
-        new Restaurant { Id = 12, Name = "Romina Restaurant",        Area = "Megenagna", DeliveryFeeEtb = 65m, OwnerPhone = "0911111122", CommissionRate = 0.13m }
+        new Restaurant { Id = 12, Name = "Romina Restaurant",        Area = "Megenagna", DeliveryFeeEtb = 65m, OwnerPhone = "0911111122", CommissionRate = 0.13m, IsActive = false }
     };
     public static List<MenuItem> MenuItems()
     {

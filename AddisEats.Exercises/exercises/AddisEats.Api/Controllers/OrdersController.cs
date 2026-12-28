@@ -1,3 +1,4 @@
+using AddisEats.Api.Extensions;
 using AddisEats.Api.Models;
 using AddisEats.Api.Models.Dtos;
 using AddisEats.Api.Services;
@@ -16,33 +17,34 @@ public class OrdersController : ControllerBase
     [HttpGet("{id:int}")]
     public ActionResult<OrderDto> GetOne(int id)
     {
-        var found = _orders.GetById(id);
-        if (found is null) return NotFound();
-        return found.ToDto();
+        var result = _orders.GetById(id);
+        if (!result.IsSuccess) return result.ToProblem(this);
+        return Ok(result.Value!.ToDto());
     }
 
     [HttpPost]
     public ActionResult<OrderDto> Create([FromBody] CreateOrderRequest req)
     {
-        if (req.Qty <= 0)
-            return BadRequest(new { error = "Qty must be positive." });
+        var result = _orders.Place(req);
+        if (!result.IsSuccess) return result.ToProblem(this);
 
-        try
-        {
-            var order = _orders.Create(req);
-            return CreatedAtAction(nameof(GetOne), new { id = order.Id }, order.ToDto());
-        }
-        catch (ArgumentException ex)
-        {
-            return BadRequest(new { error = ex.Message });
-        }
+        var order = result.Value!;
+        return CreatedAtAction(nameof(GetOne), new { id = order.Id }, order.ToDto());
     }
 
     [HttpPatch("{id:int}/status")]
     public ActionResult<OrderDto> UpdateStatus(int id, [FromBody] UpdateOrderStatusRequest req)
     {
-        var updated = _orders.UpdateStatus(id, req.Status);
-        if (updated is null) return NotFound();
-        return updated.ToDto();
+        var result = _orders.UpdateStatus(id, req.Status);
+        if (!result.IsSuccess) return result.ToProblem(this);
+        return Ok(result.Value!.ToDto());
+    }
+
+    [HttpDelete("{id:int}")]
+    public IActionResult Cancel(int id)
+    {
+        var result = _orders.Cancel(id);
+        if (!result.IsSuccess) return result.ToProblem(this);
+        return NoContent();
     }
 }

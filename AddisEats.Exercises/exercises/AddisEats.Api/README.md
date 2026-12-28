@@ -134,3 +134,52 @@ The only non-CRUD action in this API is authentication (`POST /api/v1/auth/login
 **Decision:** Ignore unknown query parameters.
 
 ASP.NET Core `[FromQuery]` model binding ignores query keys that do not match properties on `RestaurantQuery` by default. Requests like `?area=Bole&foo=bar` filter by `area` and ignore `foo`.
+
+
+
+## Exercise 1 — Data Annotations on CreateOrderRequest
+
+`CreateOrderRequest` has `[Required]`, `[Range]`, `[StringLength]`, `[MinLength]` with custom messages on `RestaurantId`, `Area`, `Phone`, and `Items`.
+
+## Exercise 2 — EthiopianMobileAttribute
+
+Valid numbers tested:
+- `0911234567` — valid
+- `0712345678` — valid
+- `+251911234567` — valid
+- `+251712345678` — valid
+
+Invalid numbers tested:
+- `0811234567` — invalid (starts 08)
+- `091123456` — invalid (too short)
+- `+251811234567` — invalid (starts 8)
+- `12345` — invalid
+
+## Exercise 3 — EtbAmountAttribute
+
+- `480.505` → rejected with `400 VALIDATION_FAILED`
+- `480.50` → accepted with `201 Created`
+
+## Exercise 4 — IValidatableObject cross-field rule
+
+Rule: if `IsScheduled` is true, `ScheduledFor` is required.
+
+Why it cannot be a property attribute: a property attribute only receives the single property's value, whereas `IValidatableObject.Validate` receives the whole model and can compare two fields together.
+
+## Exercise 6 — No client total
+
+`TotalEtb` was removed from `CreateOrderRequest`. Attempting to order for 1 ETB by sending `"totalEtb": 1` is ignored by model binding; the server computes the real total from menu prices plus delivery fee.
+
+## Exercise 7 — Exception middleware
+
+`GET /api/v1/diagnostics/boom` returns:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.6.1",
+  "title": "INTERNAL_ERROR",
+  "status": 500,
+  "detail": "An unexpected error occurred.",
+  "code": "INTERNAL_ERROR",
+  "traceId": "0HN..."
+}
